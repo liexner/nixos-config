@@ -8,6 +8,7 @@
     # wsl.docker-desktop.enable = true; # swap with native docker below to use Docker Desktop
 
     nixos = { pkgs, ... }: {
+      wsl.interop.register = true;
       programs.nix-ld.enable = true;
       programs.fish.enable = true;
       users.users.liexner.shell = pkgs.fish;
