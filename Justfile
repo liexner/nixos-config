@@ -4,6 +4,12 @@ update:
 clean:
     sudo nix-collect-garbage -d
 
+# pull renovate's lock bump, then rebuild
+upgrade: pull switch
+
+pull:
+    git -C ~/nixos-config pull --ff-only
+
 switch:
     sudo {{ if os() == "macos" { "darwin" } else { "nixos" } }}-rebuild switch --flake ~/nixos-config
 
