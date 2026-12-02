@@ -2,7 +2,8 @@ update:
     nix flake update --flake ~/nixos-config
 
 clean:
-    sudo nix-collect-garbage -d
+    sudo nix-env --profile /nix/var/nix/profiles/system --delete-generations +3
+    sudo nix-collect-garbage
 
 # pull renovate's lock bump, then rebuild
 upgrade: pull switch
