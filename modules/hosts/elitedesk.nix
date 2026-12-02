@@ -34,7 +34,7 @@
       system.autoUpgrade = {
         enable = true;
         flake = "github:liexner/nixos-config";
-        dates = "weekly";
+        dates = "Tue 04:00";
         allowReboot = true;
       };
       nix.gc = {
