@@ -5,8 +5,8 @@ jobs:
   eval:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: cachix/install-nix-action@v31
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
       # ponytail: eval only (catches renamed/removed options), no build; add a build job if runtime breakage starts slipping through
       - run: |
           nix eval --raw --impure --expr 'let f = builtins.getFlake (toString ./.); in builtins.concatStringsSep "\n" (map (c: c.config.system.build.toplevel.drvPath) (builtins.attrValues (f.nixosConfigurations // f.darwinConfigurations)))'
