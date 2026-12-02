@@ -7,3 +7,4 @@ result-*
 .env
 
 # Secrets
+docs/dendritic-design-with-flake-parts.wiki/
