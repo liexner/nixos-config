@@ -114,5 +114,24 @@ in
         };
       }];
     }
+    {
+      # Posted by modules/services/auto-upgrade.nix when an upgrade fails or is rolled back.
+      alias = "NixOS upgrade notification";
+      mode = "queued";
+      triggers = [{
+        trigger = "webhook";
+        webhook_id = "nixos-upgrade-02edc48bc11d3be0";
+        allowed_methods = [ "POST" ];
+        local_only = true;
+      }];
+      actions = [{
+        action = "notify.mobile_app_pixel_9_pro_xl";
+        data = {
+          title = "NixOS";
+          message = "{{ trigger.json.message }}";
+          data = { priority = "high"; ttl = 0; }; # bypass Android doze batching
+        };
+      }];
+    }
   ];
 }

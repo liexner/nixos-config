@@ -23,15 +23,16 @@
     },
     "den": {
       "locked": {
-        "lastModified": 1796024480,
-        "narHash": "sha256-cMd3ms/S7i6ZXwpuUDJOCQIRfCxoFZi2swyE1cbLsiw=",
+        "lastModified": 1794889876,
+        "narHash": "sha256-4RqSFoccwakuCWob78d28kUOjuHdhT1TVETLNaX8NdA=",
         "owner": "denful",
         "repo": "den",
-        "rev": "e52998ab8ecf49f7490686b76fb8e18319b633d9",
+        "rev": "12b2146708a7bc96f26604ae6dd4fd1d0c0d4691",
         "type": "github"
       },
       "original": {
         "owner": "denful",
+        "ref": "latest",
         "repo": "den",
         "type": "github"
       }
