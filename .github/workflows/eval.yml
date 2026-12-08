@@ -10,8 +10,6 @@ jobs:
       - run: |
           nix eval --raw --impure --expr 'let f = builtins.getFlake (toString ./.); in builtins.concatStringsSep "\n" (map (c: c.config.system.build.toplevel.drvPath) (builtins.attrValues (f.nixosConfigurations // f.darwinConfigurations)))'
 
-  # Catches what eval can't (failed builds, broken packages) for the one host that upgrades itself.
-  # Renovate's branch automerge waits for this too.
   build:
     needs: eval
     runs-on: ubuntu-latest
@@ -20,9 +18,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v32
-      # ponytail: no binary cache of our own, cache.nixos.org covers almost all of it; add one if builds get slow
       - run: nix build --no-link .#nixosConfigurations.elitedesk.config.system.build.toplevel
-      # elitedesk's autoUpgrade pulls `tested`, so only built commits reach it.
-      # GITHUB_TOKEN pushes don't trigger workflows, so this doesn't loop.
       - if: github.ref == 'refs/heads/main'
         run: git push --force origin HEAD:refs/heads/tested
