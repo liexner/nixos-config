@@ -7,7 +7,6 @@
 
   den.aspects.elitedesk = {
     includes = with den.aspects; [
-      auto-upgrade
       ddns
       home-assistant
       microbin
@@ -32,6 +31,12 @@
         htop
       ];
 
+      system.autoUpgrade = {
+        enable = true;
+        flake = "github:liexner/nixos-config/tested"; # CI moves it after main builds (eval.yml)
+        dates = "Tue 04:00";
+        allowReboot = true;
+      };
       nix.gc = {
         automatic = true;
         dates = "weekly";
