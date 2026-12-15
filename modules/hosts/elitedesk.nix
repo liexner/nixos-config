@@ -33,7 +33,7 @@
 
       system.autoUpgrade = {
         enable = true;
-        flake = "github:liexner/nixos-config/tested";
+        flake = "github:liexner/nixos-config";
         dates = "Tue 04:00";
         allowReboot = true;
       };

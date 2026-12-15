@@ -13,11 +13,7 @@ jobs:
   build:
     needs: eval
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v32
       - run: nix build --no-link .#nixosConfigurations.elitedesk.config.system.build.toplevel
-      - if: github.ref == 'refs/heads/main'
-        run: git push --force origin HEAD:refs/heads/tested
