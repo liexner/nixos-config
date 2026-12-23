@@ -1,23 +1,24 @@
 { lib, ... }:
 let
-  # Fades a light from dim red to bright warm white, ending at wake time.
+  days = [ "Monday" "Tuesday" "Wednesday" "Thursday" "Friday" "Saturday" "Sunday" ];
+
+  # Fades a light from dim red to bright warm white, ending at today's input_datetime.sunrise_<day>.
+  # 00:00 means off. ponytail: wake times before 00:30 don't work, the fade would start the day before.
   sunrise =
     { entity
-    , wake ? { h = 6; m = 15; }
     , minutes ? 30
-    , days ? [ "mon" "tue" "wed" "thu" "fri" ]
     , maxPct ? 90
     , warmK ? 3000 # end colour temp, tune to taste/bulb range
     }:
     let
-      start = wake.h * 60 + wake.m - minutes;
-      pad = lib.fixedWidthNumber 2;
       turnOn = data: { action = "light.turn_on"; target.entity_id = entity; inherit data; };
     in
     {
       alias = "Sunrise ${entity}";
-      triggers = [{ trigger = "time"; at = "${pad (start / 60)}:${pad (lib.mod start 60)}:00"; }];
-      conditions = [{ condition = "time"; weekday = days; }];
+      triggers = [{
+        trigger = "template"; # now() makes HA re-check this every minute
+        value_template = "{% set wake = states('input_datetime.sunrise_' ~ (now().strftime('%A') | lower))[:5] %}{{ wake != '00:00' and wake == (now() + timedelta(minutes=${toString minutes})).strftime('%H:%M') }}";
+      }];
       # Bulb fades in a straight xy line, so red -> white goes via pink; stop at orange first to bend the path.
       actions = [
         (turnOn { hs_color = [ 0 100 ]; brightness_pct = 1; })
@@ -28,6 +29,12 @@ let
     };
 in
 {
+  # Wake time per day, set from the dashboard. No `initial`: it would reset the times on every restart.
+  den.aspects.home-assistant.nixos.services.home-assistant.config.input_datetime = lib.listToAttrs (map (day: {
+    name = "sunrise_${lib.toLower day}";
+    value = { name = "Sunrise ${day}"; has_time = true; icon = "mdi:weather-sunset-up"; };
+  }) days);
+
   den.aspects.home-assistant.nixos.services.home-assistant.config.automation = [
     (sunrise { entity = "light.sunlamp"; })
     {
